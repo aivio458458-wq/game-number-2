@@ -41,7 +41,7 @@ export function generateWordBuilderLevel(
       word: entry.word,
       clue: entry.clue,
       emoji: entry.emoji,
-      hint: `Starts with "${entry.word[0]}" and has ${entry.word.length} letters.`,
+      hint: `“${entry.word[0]}” se shuru hota hai aur is mein ${entry.word.length} huroof hain.`,
       scrambled,
       prefilledIndices,
     };
@@ -66,15 +66,15 @@ export function generateMemoryLevel(
   if (subMode === 'letter_match') {
     const letters = rng.shuffle(ALPHABET).slice(0, pairs);
     for (const l of letters) {
-      items.push({pairId: l, face: l, label: 'UPPER'});
-      items.push({pairId: l, face: l.toLowerCase(), label: 'lower'});
+      items.push({pairId: l, face: l, label: 'BARHA'});
+      items.push({pairId: l, face: l.toLowerCase(), label: 'chhota'});
     }
   } else if (subMode === 'picture_match') {
     const set = rng.pick(MEMORY_SETS);
     const chosen = rng.shuffle(set.pairs).slice(0, pairs);
     for (const c of chosen) {
-      items.push({pairId: c.label, face: c.face, label: 'Picture'});
-      items.push({pairId: c.label, face: c.label, label: 'Word', subLabel: 'word'});
+      items.push({pairId: c.label, face: c.face, label: 'Tasveer'});
+      items.push({pairId: c.label, face: c.label, label: 'Lafz', subLabel: 'word'});
     }
   } else {
     const set = rng.pick(MEMORY_SETS);
@@ -142,7 +142,6 @@ export function generateMazeLevel(
     }
   }
 
-  // Place 3 collectible stars inside the maze
   const stars: Array<{r: number; c: number}> = [];
   const candidates: Array<{r: number; c: number}> = [];
   for (let r = 0; r < rows; r++) {
@@ -220,22 +219,22 @@ export function generateSpotDiffLevel(
   const diff = getDifficultyFactor(level, ageGroup);
   const scenes = [
     {
-      title: 'Sunny Meadow',
+      title: 'Dhoop Bhara Maidan',
       bg: 'linear-gradient(180deg, #BAE6FD 0%, #DCFCE7 100%)',
       pool: ['🌳', '🌻', '🦋', '☁️', '🍎', '🐝', '🐞', '🍄', '🌷', '🐦', '🦊', '🍓'],
     },
     {
-      title: 'Ocean Reef',
+      title: 'Samundar ki Dunya',
       bg: 'linear-gradient(180deg, #E0F2FE 0%, #7DD3FC 100%)',
       pool: ['🐟', '🐙', '🦀', '🐚', '⭐', '🐢', '🐳', '🪼', '🪸', '🫧', '🐬', '⚓'],
     },
     {
-      title: 'Starry Orbit',
+      title: 'Sitaron ka Safar',
       bg: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 100%)',
       pool: ['🚀', '🪐', '⭐', '🌙', '☄️', '🛸', '🌍', '✨', '👩‍🚀', '🛰️', '☀️', '🌟'],
     },
     {
-      title: 'Toybox Park',
+      title: 'Khilonon ka Park',
       bg: 'linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%)',
       pool: ['🎈', '🪁', '⚽', '🎁', '🧸', '🚂', '🎨', '🥁', '🚗', '🍦', '🧁', '🎯'],
     },
@@ -246,7 +245,6 @@ export function generateSpotDiffLevel(
   const chosen = rng.shuffle(scene.pool);
   const diffIndices = new Set(rng.shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, diffCount));
 
-  // Fixed balanced 3x3 grid coordinates with gentle deterministic jitter so nothing overlaps
   const items: SpotDiffItem[] = [];
   for (let i = 0; i < totalSlots; i++) {
     const col = i % 3;
@@ -264,7 +262,7 @@ export function generateSpotDiffLevel(
       baseEmoji,
       altEmoji,
       isDiff,
-      diffLabel: isDiff ? `Changed ${baseEmoji} to ${altEmoji}` : undefined,
+      diffLabel: isDiff ? `${baseEmoji} badal kar ${altEmoji} hua` : undefined,
     });
   }
 
@@ -294,7 +292,7 @@ export function generateSlidingPuzzleLevel(
   const ageIdx = getAgeIndex(ageGroup);
   const size: 3 | 4 = level > 700 && ageIdx >= 2 ? 4 : 3;
   const total = size * size;
-  const tiles = Array.from({length: total}, (_, i) => (i + 1) % total); // 1..n-1, 0
+  const tiles = Array.from({length: total}, (_, i) => (i + 1) % total);
 
   const shuffleSteps = size === 3 ? Math.min(60, 12 + Math.floor(level / 20)) : Math.min(80, 28 + Math.floor(level / 30));
   let blank = total - 1;
@@ -315,7 +313,6 @@ export function generateSlidingPuzzleLevel(
     blank = pick;
   }
 
-  // Ensure it's not accidentally already solved
   if (tiles.every((v, i) => v === (i + 1) % total)) {
     [tiles[total - 1], tiles[total - 2]] = [tiles[total - 2], tiles[total - 1]];
   }
@@ -329,7 +326,7 @@ export function generateSlidingPuzzleLevel(
     size,
     tiles,
     targetMoves: Math.round(shuffleSteps * 1.6 + 8),
-    themeLabel: level % 2 === 0 ? 'Number Order' : 'Star Tiles',
+    themeLabel: level % 2 === 0 ? 'Ginti ki Tarteeb' : 'Sitara Tiles',
   };
 }
 
@@ -346,8 +343,8 @@ export function generateStoryLevel(
   const tpl = pool[(level - 1) % pool.length];
   const bonusPrompt =
     stage.name === 'Beginner'
-      ? 'What is the main lesson of this story?'
-      : 'Which value shone brightest in this tale?';
+      ? 'Is kahani ka sab se ahem sabaq kya hai?'
+      : 'Is qissay mein kaun si achi baat sab se zyada chamki?';
   const morals = STORY_BANK.map((s) => s.moral).filter((m) => m !== tpl.moral);
   const q2Options = rng.shuffle([tpl.moral, ...rng.shuffle(morals).slice(0, 3)]);
 
@@ -357,7 +354,7 @@ export function generateStoryLevel(
     level,
     stage: stage.name,
     ageGroup,
-    storyTitle: `${tpl.title} · Ch. ${((level - 1) % 5) + 1}`,
+    storyTitle: `${tpl.title} · Hissa ${((level - 1) % 5) + 1}`,
     moral: tpl.moral,
     pages: tpl.pages,
     questions: [
@@ -374,8 +371,8 @@ export function generateStoryLevel(
         prompt: bonusPrompt,
         options: q2Options,
         answerIndex: q2Options.indexOf(tpl.moral),
-        hint: 'Remember the warm ending on the final page.',
-        explanation: `The story teaches: “${tpl.moral}”`,
+        hint: 'Aakhri page ka khoobsurat paigham yaad karo.',
+        explanation: `Yeh kahani sikhati hai: “${tpl.moral}”`,
       },
     ],
   };
@@ -395,31 +392,31 @@ export function generateCreativeLevel(
 
   const prompts: Record<CreativeLevelData['mode'], Array<{title: string; desc: string}>> = {
     draw: [
-      {title: 'Draw a Friendly Monster', desc: 'Give it silly eyes, colorful stripes, and a happy grin!'},
-      {title: 'Design Your Dream Rocket', desc: 'Paint bright flames, stars, and big windows.'},
-      {title: 'Create a Sunny Treehouse', desc: 'Sketch tall branches, ladders, and fluffy clouds.'},
-      {title: 'Sketch an Underwater Castle', desc: 'Add bubbly fish, seaweed, and shiny coral towers.'},
-      {title: 'Paint a Magical Rainbow', desc: 'Arc seven bright hues over green rolling hills.'},
+      {title: 'Ek Pyaara Sa Cartoon Dost', desc: 'Mazedaar aankhein, rang-birangi dhaariyan aur muskurahat banayein!'},
+      {title: 'Apne Khwabon ka Rocket', desc: 'Chamakte sholay, sitare aur barhi khidkiyan banayein.'},
+      {title: 'Dhoop Bhara Treehouse', desc: 'Oonchi shaakhein, seedhi aur narm safed baadal banayein.'},
+      {title: 'Samundar ke Neeche Qila', desc: 'Bubble wali machhliyan aur chamakte minar banayein.'},
+      {title: 'Jaadui Rainbow Banayein', desc: 'Hari pahadiyon ke upar saat rangon ki kamaan banayein.'},
     ],
     color: [
-      {title: 'Rainbow Butterfly', desc: 'Tap cheerful colors onto every wing and meadow petal.'},
-      {title: 'Little Rocket Ship', desc: 'Color the cabin, booster fins, and glowing star.'},
-      {title: 'Cozy Garden House', desc: 'Make the roof, door, sky, and sunny flowers pop!'},
+      {title: 'Rainbow Titli', desc: 'Har pankh par chamakte aur khushnuma rang bharein.'},
+      {title: 'Chhota Rocket Ship', desc: 'Cabin, fins aur chamakte sitare mein rang bharein.'},
+      {title: 'Bagh Wala Ghar', desc: 'Chhat, darwaza, suraj aur phoolon ko khoobsurat banayein!'},
     ],
     shapes: [
-      {title: 'Build a Cool Robot', desc: 'Combine squares, circles, and triangles into a buddy.'},
-      {title: 'Design a Fantasy Castle', desc: 'Stack towers, roofs, and shimmering diamond windows.'},
-      {title: 'Make a Flying Kite', desc: 'Balance bold diamonds and bright stars in the sky.'},
+      {title: 'Mazedaar Robot Banayein', desc: 'Murabba, gol aur tikon shapes jod kar robot banayein.'},
+      {title: 'Khoobsurat Qila Design Karein', desc: 'Towers, chhatein aur chamakti khidkiyan lagayein.'},
+      {title: 'Urhti Hui Patang', desc: 'Aasmaan mein sitare aur diamonds saja kar patang banayein.'},
     ],
     pattern: [
-      {title: 'Royal Mosaic Quilt', desc: 'Craft a bright repeating pattern across the tiles.'},
-      {title: 'Candy Checkerboard', desc: 'Alternate two or three cheerful colors evenly.'},
-      {title: 'Starlight Border', desc: 'Design a glowing symmetric frame pattern.'},
+      {title: 'Shahi Rangon ki Chaadar', desc: 'Poore grid mein chamakta aur barabar pattern banayein.'},
+      {title: 'Rang-biranga Checkerboard', desc: 'Do ya teen khoobsurat rangon ko bari bari bharein.'},
+      {title: 'Sitaron Wala Border', desc: 'Kinaron par chamakta aur barabar design taiyar karein.'},
     ],
     emoji: [
-      {title: 'Happy Picnic Poster', desc: 'Arrange snacks, bugs, flowers, and sunshine stickers.'},
-      {title: 'Cosmic Space Scene', desc: 'Stamp planets, rockets, comets, and stars together.'},
-      {title: 'Animal Parade Card', desc: 'Gather cute animal friends for a joyful parade.'},
+      {title: 'Khushi Bhara Picnic Poster', desc: 'Phal, phool, keere aur dhoop ke stickers sajayein.'},
+      {title: 'Khala (Space) ka Scene', desc: 'Siyare, rockets, comets aur sitare ek sath lagayein.'},
+      {title: 'Janwaron ki Parade Card', desc: 'Pyare janwaron ko jama kar ke khushnuma card banayein.'},
     ],
   };
 

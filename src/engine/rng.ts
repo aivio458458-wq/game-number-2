@@ -9,7 +9,7 @@ export const DIFFICULTY_STAGES: StageMeta[] = [
     end: 200,
     color: '#059669',
     bg: '#ECFDF5',
-    description: 'Friendly warm-up challenges',
+    description: 'Shuruati aasaan aur mazedaar sawal',
   },
   {
     name: 'Explorer',
@@ -17,7 +17,7 @@ export const DIFFICULTY_STAGES: StageMeta[] = [
     end: 400,
     color: '#0284C7',
     bg: '#F0F9FF',
-    description: 'Grow skills with new twists',
+    description: 'Naye isharay aur dilchasp mashq',
   },
   {
     name: 'Challenger',
@@ -25,7 +25,7 @@ export const DIFFICULTY_STAGES: StageMeta[] = [
     end: 600,
     color: '#D97706',
     bg: '#FFFBEB',
-    description: 'Bigger puzzles & tricky clues',
+    description: 'Barhe puzzles aur tez dimagh',
   },
   {
     name: 'Expert',
@@ -33,7 +33,7 @@ export const DIFFICULTY_STAGES: StageMeta[] = [
     end: 800,
     color: '#EA580C',
     bg: '#FFF7ED',
-    description: 'Sharpen memory and speed',
+    description: 'Yadasht aur raftaar ko aur nikhaarein',
   },
   {
     name: 'Master',
@@ -41,7 +41,7 @@ export const DIFFICULTY_STAGES: StageMeta[] = [
     end: 1000,
     color: '#9333EA',
     bg: '#FAF5FF',
-    description: 'Ultimate WonderKids trials',
+    description: 'WonderKids ke sab se barhe challenges',
   },
 ];
 

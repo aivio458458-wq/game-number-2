@@ -55,7 +55,7 @@ export const SorterGame: React.FC<SorterGameProps> = ({
           score: calculateScore(nextCorrect, total, data.level, nextBest),
           correctCount: nextCorrect,
           streak: nextBest,
-          summaryLine: `You sorted ${nextCorrect} of ${total} items accurately!`,
+          summaryLine: `Aap ne ${total} mein se ${nextCorrect} cheezein bilkul sahi jagah rakhein!`,
         });
       } else {
         setIdx((v) => v + 1);
@@ -70,7 +70,7 @@ export const SorterGame: React.FC<SorterGameProps> = ({
     <div className="flex-1 flex flex-col justify-between p-4 gap-4 wk-animate-enter">
       <div className="flex items-center justify-between">
         <span className="text-xs font-extrabold text-amber-800 wk-tabular">
-          Item {idx + 1} of {total}
+          Cheez {idx + 1} / {total}
         </span>
         <button
           type="button"
@@ -82,7 +82,7 @@ export const SorterGame: React.FC<SorterGameProps> = ({
           className="inline-flex items-center gap-1 rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-extrabold text-amber-900 min-h-[34px]"
         >
           <Lightbulb className="w-3.5 h-3.5" />
-          <span>Hint</span>
+          <span>Ishara</span>
         </button>
       </div>
 
@@ -107,10 +107,10 @@ export const SorterGame: React.FC<SorterGameProps> = ({
           <span className="text-6xl leading-none">{item.emoji}</span>
           <span className="mt-3 text-lg font-black text-slate-900">{item.label}</span>
           {feedback === 'right' && (
-            <span className="mt-1 text-xs font-extrabold text-emerald-700">Great match!</span>
+            <span className="mt-1 text-xs font-extrabold text-emerald-700">Bilkul sahi!</span>
           )}
           {feedback === 'wrong' && (
-            <span className="mt-1 text-xs font-extrabold text-rose-600">Oops, other basket!</span>
+            <span className="mt-1 text-xs font-extrabold text-rose-600">Arrey, doosri tokri!</span>
           )}
         </div>
       </div>

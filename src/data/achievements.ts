@@ -3,8 +3,8 @@ import type {AchievementDef} from '../types/game';
 export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'first-step',
-    title: 'First Spark',
-    description: 'Complete your very first game level',
+    title: 'Pehli Chamak',
+    description: 'Apna sab se pehla game level poora karein',
     emoji: '🌟',
     color: '#F59E0B',
     target: 1,
@@ -12,8 +12,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     id: 'star-collector-10',
-    title: 'Star Gatherer',
-    description: 'Earn 10 golden stars across any worlds',
+    title: 'Sitaron ka Dost',
+    description: 'Kisi bhi world mein 10 sunehri sitare jeetein',
     emoji: '⭐',
     color: '#EAB308',
     target: 10,
@@ -21,8 +21,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     id: 'star-collector-50',
-    title: 'Shining Comet',
-    description: 'Earn 50 golden stars by playing & learning',
+    title: 'Chamakta Comet',
+    description: 'Khel kar aur seekh kar 50 sitare jama karein',
     emoji: '☄️',
     color: '#0EA5E9',
     target: 50,
@@ -31,7 +31,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'star-collector-150',
     title: 'Supernova Hero',
-    description: 'Earn 150 golden stars across WonderKids AI',
+    description: 'WonderKids AI mein 150 sunehri sitare jeetein',
     emoji: '🏆',
     color: '#8B5CF6',
     target: 150,
@@ -40,7 +40,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'explorer-3-games',
     title: 'World Hopper',
-    description: 'Complete levels in 3 different games',
+    description: '3 alag alag games mein levels poore karein',
     emoji: '🧭',
     color: '#10B981',
     target: 3,
@@ -48,8 +48,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     id: 'explorer-8-games',
-    title: 'Curious Captain',
-    description: 'Complete levels in 8 different games',
+    title: 'Zaki Captain',
+    description: '8 alag alag games mein levels poore karein',
     emoji: '🚀',
     color: '#6366F1',
     target: 8,
@@ -57,8 +57,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     id: 'streak-5',
-    title: 'Sharp Streak',
-    description: 'Get 5 right answers in a row',
+    title: 'Tez Streak',
+    description: 'Lagatar 5 sawaalon ke sahi jawab dein',
     emoji: '🔥',
     color: '#F97316',
     target: 5,
@@ -67,7 +67,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'daily-hero',
     title: 'Daily Champion',
-    description: 'Finish a Daily Challenge adventure',
+    description: 'Ek Daily Challenge adventure poora karein',
     emoji: '📅',
     color: '#EC4899',
     target: 1,
@@ -76,7 +76,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'creative-artist',
     title: 'Studio Artist',
-    description: 'Save a masterpiece in Creative Studio',
+    description: 'Creative Studio mein ek tasveer save karein',
     emoji: '🎨',
     color: '#F43F5E',
     target: 1,
@@ -85,7 +85,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'master-level',
     title: 'Master Challenger',
-    description: 'Complete any level between 801 and 1000',
+    description: '801 se 1000 ke beech koi bhi level poora karein',
     emoji: '👑',
     color: '#9333EA',
     target: 1,
@@ -93,8 +93,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   },
   {
     id: 'level-10-player',
-    title: 'Ten-Level Ace',
-    description: 'Complete 10 total levels across worlds',
+    title: 'Dus Levels ka Ace',
+    description: 'Kul 10 levels poore kar dikhayein',
     emoji: '🎯',
     color: '#14B8A6',
     target: 10,
@@ -103,7 +103,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'level-25-player',
     title: 'Wonder Legend',
-    description: 'Complete 25 total levels across worlds',
+    description: 'Kul 25 levels poore kar ke legend banein',
     emoji: '💎',
     color: '#0284C7',
     target: 25,

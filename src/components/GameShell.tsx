@@ -157,12 +157,12 @@ export const GameShell: React.FC<GameShellProps> = ({
                 className="mt-4 rounded-2xl px-4 py-2 text-xs font-extrabold border-2 border-white shadow-sm"
                 style={{backgroundColor: stage.bg, color: stage.color}}
               >
-                Level {level} of {MAX_LEVELS_PER_GAME} · {stage.name}
+                Level {level} / {MAX_LEVELS_PER_GAME} · {stage.name}
               </div>
 
               <div className="mt-5 w-full rounded-3xl bg-white p-4 border-2 border-sky-100 shadow-sm text-left">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold text-slate-900">How to play</h2>
+                  <h2 className="text-sm font-extrabold text-slate-900">Khelne ka Tareeqa</h2>
                   <button
                     type="button"
                     onClick={() => {
@@ -176,13 +176,13 @@ export const GameShell: React.FC<GameShellProps> = ({
                     }`}
                   >
                     <Bookmark className="w-3.5 h-3.5" fill={isBookmarked ? 'currentColor' : 'none'} />
-                    <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+                    <span>{isBookmarked ? 'Mehfooz' : 'Save'}</span>
                   </button>
                 </div>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{game.instructions}</p>
                 {showInstructions && (
                   <p className="mt-2 text-xs text-slate-500 border-t border-slate-100 pt-2">
-                    Earn 3 stars by answering accurately and finishing cleanly. You can replay any of the 1,000 levels anytime to beat your high score!
+                    Sahi jawab de kar 3 sitare jeetein. Aap 1,000 mein se koi bhi level dobara khel kar apna behtareen score barha sakte hain!
                   </p>
                 )}
                 <button
@@ -190,7 +190,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                   onClick={() => setShowInstructions((v) => !v)}
                   className="mt-2 text-xs font-bold text-sky-700 underline underline-offset-2"
                 >
-                  {showInstructions ? 'Hide extra tips' : 'Tips for 3 stars'}
+                  {showInstructions ? 'Mashwaray chhupayein' : '3 sitaron ke tips'}
                 </button>
               </div>
             </div>
@@ -209,7 +209,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                 }}
               >
                 <Play className="w-5 h-5" fill="currentColor" />
-                <span>Start Level {level}</span>
+                <span>Level {level} Shuru Karein</span>
               </button>
               <button
                 type="button"
@@ -219,7 +219,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                 }}
                 className="w-full min-h-[46px] rounded-2xl bg-white border-2 border-slate-200 text-slate-700 font-bold text-sm"
               >
-                Choose another level
+                Doosra level chunein
               </button>
             </div>
           </div>
@@ -231,7 +231,7 @@ export const GameShell: React.FC<GameShellProps> = ({
           <div className="relative flex-1 flex flex-col items-center justify-between p-5 text-center wk-animate-enter">
             <ConfettiOverlay active reducedMotion={reduceEffects} />
             <div className="relative z-10 flex flex-col items-center mt-4">
-              <div className="text-sm font-extrabold text-emerald-700">Level Complete!</div>
+              <div className="text-sm font-extrabold text-emerald-700">Shabash! Level Poora Hua!</div>
               <h2 className="mt-1 text-2xl font-black text-slate-900">{game.title}</h2>
               <p className="text-xs font-bold text-slate-500 wk-tabular mt-0.5">
                 Level {level} · {stage.name}
@@ -278,7 +278,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                   style={{['--wk-btn-shadow' as string]: '#047857'}}
                 >
                   <Play className="w-5 h-5" fill="currentColor" />
-                  <span>Play Level {level + 1}</span>
+                  <span>Agla Level {level + 1}</span>
                 </button>
               )}
               <div className="grid grid-cols-2 gap-2.5">
@@ -291,7 +291,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                   className="min-h-[48px] rounded-2xl bg-white border-2 border-sky-200 text-sky-800 font-extrabold text-sm flex items-center justify-center gap-1.5"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  <span>Replay</span>
+                  <span>Dobara</span>
                 </button>
                 <button
                   type="button"
@@ -314,7 +314,7 @@ export const GameShell: React.FC<GameShellProps> = ({
       {phase === 'paused' && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-5">
           <div className="w-full max-w-[320px] rounded-3xl bg-white p-6 text-center shadow-2xl border-4 border-sky-100 wk-animate-enter">
-            <h2 className="text-xl font-black text-slate-900">Game Paused</h2>
+            <h2 className="text-xl font-black text-slate-900">Game Ruka Hua Hai</h2>
             <p className="mt-1 text-xs font-bold text-slate-500">
               {game.title} · Level {level}
             </p>
@@ -329,7 +329,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                 style={{['--wk-btn-shadow' as string]: '#0369A1'}}
               >
                 <Play className="w-5 h-5" fill="currentColor" />
-                <span>Resume</span>
+                <span>Jari Rakhein</span>
               </button>
               <button
                 type="button"
@@ -340,7 +340,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                 className="w-full min-h-[46px] rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 font-extrabold text-sm flex items-center justify-center gap-2"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Restart Level</span>
+                <span>Dobara Shuru Karein</span>
               </button>
               <button
                 type="button"
@@ -351,7 +351,7 @@ export const GameShell: React.FC<GameShellProps> = ({
                 className="w-full min-h-[46px] rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-sm flex items-center justify-center gap-2"
               >
                 <Home className="w-4 h-4" />
-                <span>Return Home</span>
+                <span>Home par Wapas</span>
               </button>
             </div>
           </div>

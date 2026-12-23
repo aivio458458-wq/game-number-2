@@ -49,7 +49,7 @@ export const StoryGame: React.FC<StoryGameProps> = ({data, onProgress, onComplet
           score: calculateScore(nextCorrect, data.questions.length, data.level, nextCorrect, 100),
           correctCount: nextCorrect,
           streak: nextCorrect,
-          summaryLine: `Lesson learned: “${data.moral}”`,
+          summaryLine: `Sabaq: “${data.moral}”`,
         });
       } else {
         setStep((v) => v + 1);
@@ -112,7 +112,7 @@ export const StoryGame: React.FC<StoryGameProps> = ({data, onProgress, onComplet
           className="wk-btn-3d w-full min-h-[54px] rounded-3xl bg-pink-500 text-white font-black text-base flex items-center justify-center gap-2"
           style={{['--wk-btn-shadow' as string]: '#BE185D'}}
         >
-          <span>{step + 1 === data.pages.length ? 'Take Story Quiz' : 'Next Page'}</span>
+          <span>{step + 1 === data.pages.length ? 'Kahani ka Quiz' : 'Agla Page'}</span>
           <ArrowRight className="w-5 h-5" />
         </button>
       </div>
@@ -125,7 +125,7 @@ export const StoryGame: React.FC<StoryGameProps> = ({data, onProgress, onComplet
   return (
     <div className="flex-1 flex flex-col justify-between p-4 gap-3 wk-animate-enter">
       <div className="text-xs font-extrabold text-pink-700">
-        Story Quiz · Question {step - data.pages.length + 1} of {data.questions.length}
+        Kahani Quiz · Sawaal {step - data.pages.length + 1} / {data.questions.length}
       </div>
 
       <div className="rounded-3xl bg-white p-5 border-2 border-pink-100 shadow-sm text-center">

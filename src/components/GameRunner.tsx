@@ -124,7 +124,7 @@ export const GameRunner: React.FC<GameRunnerProps> = ({
         fallback={
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
             <div className="w-12 h-12 rounded-full border-4 border-sky-200 border-t-sky-500 animate-spin" />
-            <p className="mt-3 text-sm font-bold text-slate-600">Loading Level {level}...</p>
+            <p className="mt-3 text-sm font-bold text-slate-600">Level {level} load ho raha hai...</p>
           </div>
         }
       >

@@ -56,7 +56,7 @@ export const MazeGame: React.FC<MazeGameProps> = ({data, onProgress, onComplete}
             score: calculateScore(nextCollected.size + 1, 4, data.level, nextCollected.size, Math.max(0, 180 - nextMoves * 2)),
             correctCount: nextCollected.size,
             streak: nextCollected.size,
-            summaryLine: `Goal reached in ${nextMoves} steps with ${nextCollected.size}/3 bonus stars!`,
+            summaryLine: `${nextMoves} qadmon mein manzil mili aur ${nextCollected.size}/3 sitare jama hue!`,
           });
         }, 250);
       }
@@ -197,9 +197,9 @@ export const MazeGame: React.FC<MazeGameProps> = ({data, onProgress, onComplete}
     <div className="flex-1 flex flex-col items-center justify-between p-4 gap-2 wk-animate-enter">
       <div className="w-full flex items-center justify-between text-xs font-extrabold text-emerald-800 wk-tabular">
         <span>
-          Stars: {collected.size}/{data.stars.length}
+          Sitare: {collected.size}/{data.stars.length}
         </span>
-        <span>Steps: {moves}</span>
+        <span>Qadam: {moves}</span>
       </div>
 
       <div

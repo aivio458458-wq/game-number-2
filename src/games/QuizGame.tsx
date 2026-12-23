@@ -49,7 +49,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({
         score,
         correctCount,
         streak: bestStreak,
-        summaryLine: `Time's up! You solved ${correctCount} of ${total} questions.`,
+        summaryLine: `Waqt khatam! Aap ne ${total} mein se ${correctCount} sahi jawab diye.`,
       });
       return;
     }
@@ -97,7 +97,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({
           score: finalScore,
           correctCount: nextCorrect,
           streak: nextBest,
-          summaryLine: `You answered ${nextCorrect} of ${total} correctly!`,
+          summaryLine: `Aap ne ${total} mein se ${nextCorrect} sawaalon ke sahi jawab diye!`,
         });
       } else {
         setIdx((v) => v + 1);
@@ -126,8 +126,8 @@ export const QuizGame: React.FC<QuizGameProps> = ({
       {/* Top Question Meta */}
       <div className="flex items-center justify-between gap-2">
         <div className="text-xs font-extrabold text-sky-700 wk-tabular">
-          Question {idx + 1} of {total}
-          {streak >= 2 ? ` · ${streak} streak` : ''}
+          Sawaal {idx + 1} / {total}
+          {streak >= 2 ? ` · ${streak} lagatar sahi` : ''}
         </div>
         <div className="flex items-center gap-2">
           {timeLeft !== null && (
@@ -150,7 +150,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({
             className="inline-flex items-center gap-1 rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-extrabold text-amber-900 active:scale-95 min-h-[34px]"
           >
             <Lightbulb className="w-3.5 h-3.5" />
-            <span>Hint</span>
+            <span>Ishara</span>
           </button>
         </div>
       </div>
@@ -221,7 +221,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({
 
         {showHint && selected === null && (
           <p className="mt-2 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900">
-            Hint: {q.hint}
+            Ishara: {q.hint}
           </p>
         )}
 
@@ -233,7 +233,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({
                 : 'bg-rose-50 text-rose-800'
             }`}
           >
-            {selected === q.answerIndex ? 'Awesome! ' : 'Nice try! '}
+            {selected === q.answerIndex ? 'Shabash! ' : 'Achi koshish! '}
             {q.explanation}
           </p>
         )}

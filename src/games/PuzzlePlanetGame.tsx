@@ -52,7 +52,7 @@ export const PuzzlePlanetGame: React.FC<PuzzlePlanetGameProps> = ({
           score: calculateScore(total - 1, total - 1, data.level, 0, Math.max(40, (data.targetMoves - nextMoves) * 15)),
           correctCount: total - 1,
           streak: total - 1,
-          summaryLine: `Puzzle solved in ${nextMoves} moves!`,
+          summaryLine: `Puzzle ${nextMoves} chaalon mein hal ho gaya!`,
         });
       }, 300);
     }
@@ -61,13 +61,13 @@ export const PuzzlePlanetGame: React.FC<PuzzlePlanetGameProps> = ({
   return (
     <div className="flex-1 flex flex-col items-center justify-between p-4 gap-3 wk-animate-enter">
       <div className="w-full flex items-center justify-between text-xs font-extrabold text-indigo-800 wk-tabular">
-        <span>In place: {correctPositions}/{total - 1}</span>
-        <span>Moves: {moves}</span>
+        <span>Sahi jagah: {correctPositions}/{total - 1}</span>
+        <span>Chaalein: {moves}</span>
       </div>
 
       <div className="text-center">
         <p className="text-sm font-extrabold text-slate-700">
-          Slide tiles into order from 1 to {total - 1}
+          Tiles ko 1 se {total - 1} tak tarteeb dein
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export const PuzzlePlanetGame: React.FC<PuzzlePlanetGameProps> = ({
       </div>
 
       <p className="text-xs font-bold text-slate-500 text-center pb-1">
-        Green tiles are sitting in their home spot!
+        Hare tiles apni bilkul sahi jagah par hain!
       </p>
     </div>
   );

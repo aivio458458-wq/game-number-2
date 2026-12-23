@@ -54,7 +54,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({data, onProgress, onCompl
               score: calculateScore(data.pairs, data.pairs, data.level, 0, Math.max(0, (data.pairs * 3 - totalMoves) * 20)),
               correctCount: data.pairs,
               streak: data.pairs,
-              summaryLine: `All ${data.pairs} pairs found in ${totalMoves} moves!`,
+              summaryLine: `Saari ${data.pairs} jodiyaan ${totalMoves} chaalon mein mil gayein!`,
             });
           }
         }, 420);
@@ -72,9 +72,9 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({data, onProgress, onCompl
     <div className="flex-1 flex flex-col justify-between p-4 gap-3 wk-animate-enter">
       <div className="flex items-center justify-between text-xs font-extrabold text-purple-800 wk-tabular">
         <span>
-          Pairs matched: {matched.size}/{data.pairs}
+          Jodiyaan milein: {matched.size}/{data.pairs}
         </span>
-        <span>Moves: {moves}</span>
+        <span>Chaalein: {moves}</span>
       </div>
 
       <div
@@ -132,7 +132,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({data, onProgress, onCompl
       </div>
 
       <p className="text-center text-xs font-bold text-slate-500 pb-1">
-        Tap two cards to flip and find matching pairs!
+        Do cards tap kar ke kholein aur milti jodiyaan dhoondhein!
       </p>
     </div>
   );

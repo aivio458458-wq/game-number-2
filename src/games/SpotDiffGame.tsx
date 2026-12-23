@@ -40,7 +40,7 @@ export const SpotDiffGame: React.FC<SpotDiffGameProps> = ({
             score: calculateScore(data.diffCount, data.diffCount, data.level, data.diffCount, Math.max(0, 120 - misses * 20)),
             correctCount: data.diffCount,
             streak: data.diffCount,
-            summaryLine: `Spotted all ${data.diffCount} differences in ${data.sceneTitle}!`,
+            summaryLine: `${data.sceneTitle} mein saare ${data.diffCount} farq mil gaye!`,
           });
         }, 420);
       }
@@ -57,13 +57,13 @@ export const SpotDiffGame: React.FC<SpotDiffGameProps> = ({
       <div className="flex items-center justify-between text-xs font-extrabold text-pink-800 wk-tabular">
         <span>{data.sceneTitle}</span>
         <span>
-          Found {found.size}/{data.diffCount}
+          Mile: {found.size}/{data.diffCount}
         </span>
       </div>
 
       {/* Original Scene (Top) */}
       <div className="flex-1 flex flex-col min-h-0">
-        <span className="text-[11px] font-bold text-slate-500 mb-1">Original scene</span>
+        <span className="text-[11px] font-bold text-slate-500 mb-1">Asli tasveer</span>
         <div
           style={{background: data.bgTint}}
           className="relative flex-1 min-h-[160px] rounded-3xl border-4 border-white shadow-md overflow-hidden"
@@ -88,7 +88,7 @@ export const SpotDiffGame: React.FC<SpotDiffGameProps> = ({
       {/* Spot-the-Difference Scene (Bottom) */}
       <div className="flex-1 flex flex-col min-h-0">
         <span className="text-[11px] font-bold text-pink-700 mb-1">
-          Tap the {data.diffCount} differences below
+          Neeche di gayi {data.diffCount} mukhtalif cheezein tap karein
         </span>
         <div
           style={{background: data.bgTint}}

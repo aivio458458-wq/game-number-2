@@ -61,7 +61,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
             score: calculateScore(total, total, data.level, Math.max(0, total - mistakes), 0),
             correctCount: total,
             streak: total,
-            summaryLine: `You spelled all ${total} words cleanly!`,
+            summaryLine: `Aap ne saare ${total} alfaaz bilkul sahi banaye!`,
           });
         } else {
           setRoundIdx((v) => v + 1);
@@ -98,7 +98,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
     <div className="flex-1 flex flex-col justify-between p-4 gap-4 wk-animate-enter">
       <div className="flex items-center justify-between">
         <span className="text-xs font-extrabold text-rose-700 wk-tabular">
-          Word {roundIdx + 1} of {total}
+          Lafz {roundIdx + 1} / {total}
         </span>
         <button
           type="button"
@@ -110,7 +110,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
           className="inline-flex items-center gap-1 rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-extrabold text-amber-900 min-h-[34px]"
         >
           <Lightbulb className="w-3.5 h-3.5" />
-          <span>Hint</span>
+          <span>Ishara</span>
         </button>
       </div>
 
@@ -122,7 +122,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
         <p className="mt-3 text-base font-extrabold text-slate-800">{round.clue}</p>
         {showHint && (
           <p className="mt-2 rounded-xl bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">
-            Hint: {round.hint}
+            Ishara: {round.hint}
           </p>
         )}
 
@@ -155,10 +155,10 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
         </div>
 
         {feedback === 'good' && (
-          <p className="mt-3 text-sm font-black text-emerald-700">Awesome spelling!</p>
+          <p className="mt-3 text-sm font-black text-emerald-700">Shabash! Bilkul sahi spelling!</p>
         )}
         {feedback === 'try' && (
-          <p className="mt-3 text-sm font-black text-rose-600">Try putting the letters in order!</p>
+          <p className="mt-3 text-sm font-black text-rose-600">Huroof ko sahi tarteeb mein dobara rakhein!</p>
         )}
       </div>
 
@@ -193,7 +193,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
           className="mx-auto inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white border-2 border-slate-200 px-5 min-h-[44px] text-sm font-extrabold text-slate-700 disabled:opacity-40"
         >
           <Delete className="w-4 h-4" />
-          <span>Undo letter</span>
+          <span>Harf hatayein</span>
         </button>
       </div>
     </div>

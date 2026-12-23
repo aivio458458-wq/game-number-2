@@ -178,7 +178,7 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
       score: Math.max(150, strokeCount * 40 + 100),
       correctCount: Math.max(1, strokeCount),
       streak: 1,
-      summaryLine: `Wonderful artwork created: “${data.promptTitle}”!`,
+      summaryLine: `Khoobsurat tasveer taiyar hui: “${data.promptTitle}”!`,
     });
   };
 
@@ -302,7 +302,7 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
           >
             {stickers.length === 0 && (
               <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-slate-400 pointer-events-none">
-                Tap anywhere here to stamp!
+                Sticker lagane ke liye yahan tap karein!
               </div>
             )}
             {stickers.map((st) => (
@@ -401,7 +401,7 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
                   brushSize === sz ? 'bg-orange-100 border-orange-400 text-orange-900' : 'bg-slate-50 border-slate-200'
                 }`}
               >
-                {sz === 5 ? 'Thin' : sz === 10 ? 'Medium' : 'Thick'}
+                {sz === 5 ? 'Patla' : sz === 10 ? 'Darmiyana' : 'Mota'}
               </button>
             ))}
           </div>
@@ -409,18 +409,23 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
 
         {data.mode === 'shapes' && (
           <div className="grid grid-cols-4 gap-2">
-            {(['circle', 'square', 'triangle', 'star'] as const).map((sh) => (
+            {([
+              {id: 'circle', label: 'Gol'},
+              {id: 'square', label: 'Murabba'},
+              {id: 'triangle', label: 'Tikon'},
+              {id: 'star', label: 'Sitara'},
+            ] as const).map((sh) => (
               <button
-                key={sh}
+                key={sh.id}
                 type="button"
-                onClick={() => setActiveShape(sh)}
-                className={`min-h-[38px] rounded-xl text-xs font-extrabold capitalize border-2 ${
-                  activeShape === sh
+                onClick={() => setActiveShape(sh.id)}
+                className={`min-h-[38px] rounded-xl text-xs font-extrabold border-2 ${
+                  activeShape === sh.id
                     ? 'bg-sky-100 border-sky-500 text-sky-900'
                     : 'bg-slate-50 border-slate-200 text-slate-700'
                 }`}
               >
-                {sh}
+                {sh.label}
               </button>
             ))}
           </div>
@@ -433,7 +438,7 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
             className="min-h-[44px] rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center gap-1"
           >
             <Trash2 className="w-4 h-4" />
-            <span>Clear</span>
+            <span>Saaf</span>
           </button>
           <button
             type="button"
@@ -443,7 +448,7 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
             className="min-h-[44px] rounded-2xl bg-sky-100 text-sky-800 font-extrabold text-xs flex items-center justify-center gap-1"
           >
             <Save className="w-4 h-4" />
-            <span>{savedNotice ? 'Saved!' : 'Save'}</span>
+            <span>{savedNotice ? 'Mehfooz!' : 'Save'}</span>
           </button>
           <button
             type="button"
@@ -452,7 +457,7 @@ export const CreativeStudioGame: React.FC<CreativeStudioGameProps> = ({
             style={{['--wk-btn-shadow' as string]: '#047857'}}
           >
             <Check className="w-4 h-4" />
-            <span>Done</span>
+            <span>Ho Gaya</span>
           </button>
         </div>
       </div>

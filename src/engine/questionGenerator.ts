@@ -27,7 +27,7 @@ function ensureValidOptions(
     if (unique.size >= 4) break;
     if (c && c !== correct) unique.add(c);
   }
-  const fallbackPool = ['0', '1', '2', '3', 'A', 'B', 'C', 'D', 'None'];
+  const fallbackPool = ['0', '1', '2', '3', 'A', 'B', 'C', 'D', 'Koi nahi'];
   for (const f of fallbackPool) {
     if (unique.size >= 4) break;
     unique.add(f);
@@ -86,11 +86,11 @@ function generateCounting(
   );
   return {
     id,
-    prompt: 'How many items do you see?',
+    prompt: 'Yahan kul kitni cheezein nazar aa rahi hain?',
     options,
     answerIndex,
-    hint: 'Count slowly from left to right, row by row.',
-    explanation: `There are ${count} ${emoji} items in total.`,
+    hint: 'Bayein se dayein aur line by line ahista gino.',
+    explanation: `Yahan kul ${count} ${emoji} maujood hain.`,
     visual: {kind: 'count', emoji, count},
   };
 }
@@ -124,12 +124,12 @@ function generateAddition(
     answerIndex,
     hint:
       a <= 12 && b <= 12
-        ? `Start at ${Math.max(a, b)} and count up ${Math.min(a, b)} steps.`
-        : `Add the tens first, then the ones!`,
-    explanation: `${a} + ${b} equals ${sum}.`,
+        ? `${Math.max(a, b)} se shuru kar ke ${Math.min(a, b)} qadam aage gino.`
+        : 'Pehle dahai (tens) aur phir ikai (ones) jama karein!',
+    explanation: `${a} aur ${b} mil kar ${sum} bante hain.`,
     visual:
       ageIdx === 0 && a <= 6 && b <= 6
-        ? {kind: 'count', emoji: '🌟', count: a, subLabel: `plus ${b} more`}
+        ? {kind: 'count', emoji: '🌟', count: a, subLabel: `aur ${b} mazeed`}
         : undefined,
   };
 }
@@ -161,8 +161,8 @@ function generateSubtraction(
     prompt: `${a} − ${b} = ?`,
     options,
     answerIndex,
-    hint: `Think: ${b} plus what number equals ${a}?`,
-    explanation: `${a} take away ${b} leaves ${ans}.`,
+    hint: `Socho: ${b} mein kitna jama karein to ${a} bane?`,
+    explanation: `${a} mein se ${b} nikalne par ${ans} bachta hai.`,
   };
 }
 
@@ -190,8 +190,8 @@ function generateMultiplication(
     prompt: `${a} × ${b} = ?`,
     options,
     answerIndex,
-    hint: `Add ${a} together ${b} times!`,
-    explanation: `${a} groups of ${b} equals ${ans}.`,
+    hint: `${a} ko ${b} martaba aapas mein jama karein!`,
+    explanation: `${a} ke ${b} group mil kar ${ans} banate hain.`,
   };
 }
 
@@ -215,8 +215,8 @@ function generateDivision(
     prompt: `${dividend} ÷ ${divisor} = ?`,
     options,
     answerIndex,
-    hint: `Ask yourself: ${divisor} × ? = ${dividend}.`,
-    explanation: `${dividend} shared into ${divisor} equal groups gives ${quotient} each.`,
+    hint: `Khud se poochho: ${divisor} × ? = ${dividend}.`,
+    explanation: `${dividend} ko ${divisor} barabar hisson mein baantein to har hissay mein ${quotient} aata hai.`,
   };
 }
 
@@ -249,11 +249,11 @@ function generateSequence(
   );
   return {
     id,
-    prompt: 'Which number completes the pattern?',
+    prompt: 'Pattern ko poora karne wala sahi number kaun sa hai?',
     options,
     answerIndex,
-    hint: `Each number changes by ${goingUp ? '+' : '−'}${step}.`,
-    explanation: `The pattern counts by ${step}s (${seq.join(', ')}).`,
+    hint: `Har number ${goingUp ? `+${step} barh` : `−${step} kam ho`} raha hai.`,
+    explanation: `Yeh pattern ${step} ke farq se chal raha hai (${seq.join(', ')}).`,
     visual: {kind: 'pattern', sequence: displaySeq},
   };
 }
@@ -271,11 +271,11 @@ function generateAbcAdventure(
     const {options, answerIndex} = ensureValidOptions(letter, distractors, rng);
     return {
       id,
-      prompt: `Which letter starts the word “${info.word}”?`,
+      prompt: `Lafz “${info.word}” kis harf se shuru hota hai?`,
       options,
       answerIndex,
-      hint: `Say “${info.word}” aloud and listen to the very first sound!`,
-      explanation: `${letter} is for ${info.word} ${info.emoji}.`,
+      hint: `“${info.word}” bol kar sab se pehli aawaz ghor se suno!`,
+      explanation: `${letter} se ${info.word} ${info.emoji} banta hai.`,
       visual: {kind: 'emoji_badge', emoji: info.emoji, subLabel: ageIdx === 0 ? info.word : undefined},
     };
   }
@@ -290,11 +290,11 @@ function generateAbcAdventure(
     );
     return {
       id,
-      prompt: `Which letter comes right after ${letter}?`,
+      prompt: `${letter} ke bilkul baad kaun sa harf aata hai?`,
       options,
       answerIndex,
-      hint: 'Sing the ABC song softly in your head.',
-      explanation: `${nextLetter} comes directly after ${letter}.`,
+      hint: 'ABC wala geet ahista se apne dimagh mein dohrayein.',
+      explanation: `${letter} ke foran baad ${nextLetter} aata hai.`,
       visual: {kind: 'letter_tile', highlight: `${letter} → ?`},
     };
   }
@@ -308,11 +308,11 @@ function generateAbcAdventure(
   );
   return {
     id,
-    prompt: `Which letter comes right before ${letter}?`,
+    prompt: `${letter} se bilkul pehle kaun sa harf aata hai?`,
     options,
     answerIndex,
-    hint: `Check your alphabet neighbors around ${letter}.`,
-    explanation: `${prevLetter} comes right before ${letter}.`,
+    hint: `${letter} ke padosi huroof yaad karein.`,
+    explanation: `${letter} se bilkul pehle ${prevLetter} aata hai.`,
     visual: {kind: 'letter_tile', highlight: `? → ${letter}`},
   };
 }
@@ -336,11 +336,11 @@ function generateMissingLetter(
     );
     return {
       id,
-      prompt: 'Find the missing letter in the row!',
+      prompt: 'Is line mein ghayab harf dhoondhein!',
       options,
       answerIndex,
-      hint: `Look between ${letters[missIdx - 1]} and ${letters[missIdx + 1]}.`,
-      explanation: `The sequence is ${letters.join(' - ')}.`,
+      hint: `${letters[missIdx - 1]} aur ${letters[missIdx + 1]} ke beech dekho.`,
+      explanation: `Sahi line hai: ${letters.join(' - ')}.`,
       visual: {kind: 'pattern', sequence: display},
     };
   }
@@ -355,11 +355,11 @@ function generateMissingLetter(
   );
   return {
     id,
-    prompt: `Complete the word: ${entry.clue}`,
+    prompt: `Lafz poora karein: ${entry.clue}`,
     options,
     answerIndex,
-    hint: `The word starts with ${entry.word[0]} and has ${entry.word.length} letters.`,
-    explanation: `The full word is ${entry.word} ${entry.emoji}.`,
+    hint: `Yeh lafz ${entry.word[0]} se shuru hota hai aur is mein ${entry.word.length} huroof hain.`,
+    explanation: `Poora lafz hai: ${entry.word} ${entry.emoji}.`,
     visual: {kind: 'pattern', sequence: masked, emoji: entry.emoji},
   };
 }
@@ -375,11 +375,11 @@ function generatePictureVocab(
   const {options, answerIndex} = ensureValidOptions(target.word, others, rng);
   return {
     id,
-    prompt: 'Which English word matches this picture?',
+    prompt: 'Is tasveer ka sahi English lafz kaun sa hai?',
     options,
     answerIndex,
     hint: target.clue,
-    explanation: `${target.emoji} is “${target.word}” (${target.clue}).`,
+    explanation: `${target.emoji} ko “${target.word}” kehte hain (${target.clue}).`,
     visual: {kind: 'emoji_badge', emoji: target.emoji},
   };
 }
@@ -390,11 +390,11 @@ function generateFlagQuestion(rng: SeededRng, id: string): QuizQuestion {
   const {options, answerIndex} = ensureValidOptions(target.country, others, rng);
   return {
     id,
-    prompt: 'Which country does this flag belong to?',
+    prompt: 'Yeh parcham kis mulk ka hai?',
     options,
     answerIndex,
-    hint: `${target.hint} Found in ${target.continent}.`,
-    explanation: `That is the flag of ${target.country} (${target.continent}).`,
+    hint: `${target.hint} Yeh ${target.continent} mein hai.`,
+    explanation: `Yeh ${target.country} (${target.continent}) ka parcham hai.`,
     visual: {kind: 'flag', flagCode: target.code},
   };
 }
@@ -405,42 +405,42 @@ function generateVisualShapeQuestion(rng: SeededRng, id: string): QuizQuestion {
       seq: ['🔴', '🔵', '🔴', '🔵', '?'],
       ans: '🔴',
       pool: ['🔴', '🔵', '🟢', '🟡'],
-      hint: 'Colors take turns one after another.',
+      hint: 'Rang ek ke baad ek badal rahe hain.',
     },
     {
       seq: ['⭐', '⭐', '🌙', '⭐', '⭐', '?'],
       ans: '🌙',
       pool: ['⭐', '🌙', '☀️', '☁️'],
-      hint: 'Two stars are followed by something cool at night.',
+      hint: 'Do sitaron ke baad raat wali cheez aati hai.',
     },
     {
       seq: ['🔺', '🟥', '🟢', '🔺', '🟥', '?'],
       ans: '🟢',
       pool: ['🔺', '🟥', '🟢', '🟣'],
-      hint: 'Repeat the trio: triangle, square, circle!',
+      hint: 'Tarteeb dohrayein: tikon, murabba, gol!',
     },
     {
       seq: ['🍎', '🍌', '🍎', '🍌', '?'],
       ans: '🍎',
       pool: ['🍎', '🍌', '🍇', '🍓'],
-      hint: 'The fruits alternate every single step.',
+      hint: 'Dono phal bari bari aa rahe hain.',
     },
     {
       seq: ['▲', '■', '■', '▲', '■', '?'],
       ans: '■',
       pool: ['▲', '■', '●', '◆'],
-      hint: 'Each triangle is followed by two squares.',
+      hint: 'Har tikon ke baad do murabba aate hain.',
     },
   ];
   const pick = rng.pick(patterns);
   const {options, answerIndex} = ensureValidOptions(pick.ans, pick.pool, rng);
   return {
     id,
-    prompt: 'What comes next in the visual pattern?',
+    prompt: 'Is pattern mein aage kya aayega?',
     options,
     answerIndex,
     hint: pick.hint,
-    explanation: `The next matching piece is ${pick.ans}.`,
+    explanation: `Agla sahi nishan ${pick.ans} hai.`,
     visual: {kind: 'pattern', sequence: pick.seq},
   };
 }
